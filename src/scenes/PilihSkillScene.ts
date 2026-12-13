@@ -53,21 +53,21 @@ export class PilihSkillScene extends Phaser.Scene {
     t(96, 26, 'Jurus darurat', 56);
     t(98, 90, '9 skill, bawa 6 ke tiap ujian. Yang garis putus-putus = belum dibawa.', 17, WARNA.sub, FONT.badan, false);
     const judulUjian = this.masuk.mode === 'harian' ? `Ujian Harian · ${this.dosen.nama} (semua skill boleh dibawa)` : `Ujian berikutnya: ${this.dosen.nama} · ${this.dosen.ujian}`;
-    t(1244, 114, judulUjian, 17, WARNA.merah, FONT.badan).setOrigin(1, 0);
+    t(400, 52, judulUjian, 17, WARNA.merah, FONT.badan); // di samping judul: di atas kartu ketutup lencana tuts
 
     // kartu "slot dibawa n / 6"
     const g = this.add.graphics();
     kotakTangan(g, 980, 54, 264, 54, 0xffffff, hex(WARNA.tinta));
     t(1000, 70, 'slot dibawa', 16, WARNA.tinta, FONT.badan, false);
     this.teksSlot = t(1112, 58, '', 40).setOrigin(0.5, 0);
-    t(1160, 72, 'klik buat tukar', 13, WARNA.tinta, FONT.badan, false);
+    t(1236, 72, 'klik buat tukar', 13, WARNA.tinta, FONT.badan, false).setOrigin(1, 0);
 
     SKILL.forEach((k, i) => this.buatKartu(k, 96 + (i % 3) * 392, 146 + Math.floor(i / 3) * 164));
 
     // tombol mulai
     const tg = this.add.graphics();
     tg.fillStyle(hex(WARNA.stabilo)).lineStyle(2.5, hex(WARNA.tinta));
-    tg.fillEllipse(1110, 662, 250, 60).strokeEllipse(1110, 662, 250, 60);
+    tg.fillEllipse(1110, 662, 250, 60, 96).strokeEllipse(1110, 662, 250, 60, 96);
     t(1110, 662, 'mulai ujian →', 30).setOrigin(0.5);
     const zona = this.add.zone(1110, 662, 250, 60).setInteractive({ useHandCursor: true });
     zona.on('pointerdown', () => this.mulai());
@@ -86,7 +86,7 @@ export class PilihSkillScene extends Phaser.Scene {
     const g = this.add.graphics();
     const t = (xx: number, yy: number, isi: string, u: number, w: string = WARNA.tinta, f: string = FONT.judul, tebal = true) =>
       this.add.text(xx, yy, isi, { fontFamily: f, fontSize: `${u}px`, fontStyle: tebal ? 'bold' : 'normal', color: w, wordWrap: { width: W - 110 } });
-    const ikon = this.add.image(50, 62, `ikon-${k.id}`).setScale(1.5);
+    const ikon = this.add.image(50, 62, `ikon-${k.id}-besar`).setScale(1.5);
     const nama = t(94, 18, k.nama, 28);
     const efek = t(94, 54, k.efek, 15, WARNA.tinta, FONT.badan, false);
     const cd = k.cooldown === 'sekali' ? '1× / ujian' : `${k.cooldown} dtk`;

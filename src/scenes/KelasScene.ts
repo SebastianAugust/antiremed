@@ -166,7 +166,7 @@ export class KelasScene extends Phaser.Scene {
     if (!hp) {
       // desktop: klik/tahan mouse di mana saja juga nyontek
       this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-        if (this.jeda.terbuka || p.y > 700) return;
+        if (this.jeda.terbuka || p.worldY > 700) return;
         if (cara === 'ketuk') this.atur(!this.ditahan);
         else this.atur(true);
       });

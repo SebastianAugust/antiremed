@@ -133,7 +133,9 @@ export class Hud {
     }
     kotakTangan(bg, 0, 0, w, h, 0xffffff, hex(WARNA.tinta), 2.2);
     const ikon = s.add.image(17, 30, `ikon-${sk.id}`).setScale(0.85);
-    const nama = s.add.text(34, 8, sk.label, gaya(18)).setFixedSize(w - 36, 0);
+    const nama = s.add.text(34, 8, sk.label, gaya(18));
+    // nama panjang ("buang bukti") dikecilkan sampai muat di dalam kartu
+    for (let u = 17; u >= 13 && nama.width > w - 39; u--) nama.setFontSize(u);
     const ket = s.add.text(34, 28, sk.ket, { ...gaya(11, WARNA.tinta, FONT.badan, false), wordWrap: { width: w - 38 } });
     const wadah = s.add.container(x, y, [bg, ikon, nama, ket, tutup, hitung, badge, huruf]).setDepth(LAPIS.hud);
     this.bagianSkill.push(wadah);

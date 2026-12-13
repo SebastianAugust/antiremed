@@ -47,7 +47,10 @@ export class HasilScene extends Phaser.Scene {
     const judulUjian = harian ? `Ujian Harian #${harian.nomor}${u.resmi ? '' : ' (latihan)'}` : dosen.ujian;
     const n1 = K.teks(78, 46, 'Nama:', 18, WARNA.sub, FONT.badan, false);
     const n2 = K.teks(78 + n1.w + 4, 38, namaPemain(), 26);
-    K.teks(78 + n1.w + n2.w + 10, 46, `·  ${judulUjian}`, 18, WARNA.sub, FONT.badan, false);
+    // nama panjang / judul harian bisa menabrak lingkaran nilai → judulnya naik jadi baris sendiri
+    const xJudul = 78 + n1.w + n2.w + 10;
+    if (xJudul + K.ukur(`·  ${judulUjian}`, 18, FONT.badan, false) <= 412) K.teks(xJudul, 46, `·  ${judulUjian}`, 18, WARNA.sub, FONT.badan, false);
+    else K.teks(78, 14, judulUjian, 18, WARNA.sub, FONT.badan, false);
     lingkaranKanvas(K.ctx, 488, 100, 66, 66, 4.5);
     K.teks(488, 82, lulus ? huruf : 'E', 70, WARNA.merah, FONT.marker, false, 0, 0.5, 0.5);
     K.teks(488, 136, String(d.nilai), 26, WARNA.merah, FONT.judul, true, 0, 0.5, 0.5);

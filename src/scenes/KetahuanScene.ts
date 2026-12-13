@@ -6,6 +6,7 @@ import { suara } from '../suara/Suara';
 import { kotakTangan } from '../tampil/coret';
 import { pasang } from '../gambar/aset';
 import { latarBuku, lingkaranKanvas, pindah, teks, tombolLonjong } from '../tampil/ui';
+import { goyangLayar, tajamkan } from '../tampil/layar';
 import { Miring } from '../tampil/miring';
 import { pengaturan } from '../simpan';
 import { dataUlang, formatDetik } from './akhir';
@@ -98,12 +99,12 @@ export class KetahuanScene extends Phaser.Scene {
     teks(this, 154, 172, dosen.papan[1] ?? '', 15, WARNA.tinta, FONT.judul, true);
     teks(this, 154, 192, dosen.papan[2] ?? '', 15, WARNA.tinta, FONT.judul, true);
     // temen kiri-kanan (kaget)
-    this.add.image(218, 432, 'kt-kiri').setOrigin(0.5, 1).setScale(0.8);
-    this.add.image(738, 432, 'kt-kanan').setOrigin(0.5, 1).setScale(0.8);
+    tajamkan(this.add.image(218, 432, 'kt-kiri').setOrigin(0.5, 1).setScale(0.8));
+    tajamkan(this.add.image(738, 432, 'kt-kanan').setOrigin(0.5, 1).setScale(0.8));
     const ooh = teks(this, 170, 290, 'ooh...', 24).setAlpha(0);
     const waduh = teks(this, 772, 290, 'waduh', 24).setAlpha(0);
     // kamu + meja
-    const kamu = this.add.image(398, 486, 'kt-pemain').setOrigin(0.5, 1).setScale(1.2);
+    const kamu = tajamkan(this.add.image(398, 486, 'kt-pemain').setOrigin(0.5, 1).setScale(1.2));
     this.tweens.add({ targets: kamu, x: 400, duration: 60, yoyo: true, repeat: -1 });
     const m = this.add.graphics();
     m.fillStyle(hex(WARNA.kayu)).lineStyle(2.4, hex(WARNA.tinta));
@@ -143,7 +144,7 @@ export class KetahuanScene extends Phaser.Scene {
         {
           targets: cap, alpha: 1, scale: 1, duration: 260, ease: 'Quad.in', delay: 250,
           onComplete: () => {
-            if (!pengaturan().kurangiGerak) this.cameras.main.shake(280, 0.012);
+            if (!pengaturan().kurangiGerak) goyangLayar(this, 280, 0.012);
             suara.ketahuan();
           },
         },

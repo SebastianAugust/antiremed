@@ -246,6 +246,9 @@ export class PengaturanScene extends Phaser.Scene {
   }
 
   private kredit() {
+    // kotak ketik itu elemen HTML di atas kanvas: sembunyikan, kalau tidak menutupi catatan kredit
+    const ketik = [...document.querySelectorAll('input')];
+    for (const el of ketik) el.style.visibility = 'hidden';
     const k = new Miring(this, 300, 150, 680, 380, -0.6);
     k.latar('#FFF4B8', null, 0, 2, 0.12);
     k.teks(30, 24, 'Kredit', 40);
@@ -264,6 +267,7 @@ export class PengaturanScene extends Phaser.Scene {
     const z = this.add.zone(640, 360, 1280, 720).setInteractive().setDepth(101);
     const t = teks(this, 940, 500, 'klik buat nutup', 14, WARNA.sub, FONT.badan, false).setOrigin(1, 0).setDepth(101);
     z.once('pointerdown', () => {
+      for (const el of ketik) el.style.visibility = '';
       img.destroy();
       z.destroy();
       t.destroy();

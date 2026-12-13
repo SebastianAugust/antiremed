@@ -3,6 +3,42 @@
 > Perbarui file ini setiap selesai satu bagian dan SEGERA saat mendekati batas usage/konteks.
 > Format: tanggal · siapa · status · berikutnya · file disentuh · masalah terbuka.
 
+## 2026-12-13 · Claude Code · Teks terpotong — STATUS: SELESAI
+Penyebab: kanvas teks Phaser selebar lebar maju huruf, tinta huruf tulisan tangan menjorok keluar. Diperbaiki di satu tempat
+(`TeksHd.updateText` di `tampil/layar.ts`); rincian & aturan pakai: `docs/ART.md` bagian "Teks tidak boleh terpotong".
+
+**Ikut dibetulkan** (ketemu waktu audit): nama skill panjang keluar kartu (`Hud.ts`), "Ujian berikutnya" ketutup lencana tuts
+(dipindah ke samping judul "Jurus darurat", `PilihSkillScene.ts`), "klik buat tukar" mepet tepi kotak, judul panjang menabrak
+lingkaran nilai (`HasilScene.ts` + `miring.ts`), progres pencapaian menimpa deskripsi 2 baris (`PencapaianScene.ts`),
+kotak ketik menembus catatan Kredit (`PengaturanScene.ts`), angka cooldown HP menimpa nama skill (`KontrolHp.ts`).
+
+**Hasil cek** (Chrome headless): audit piksel semua objek teks di 17 tampilan × 3 layar: sebelum 68 teks berbeda terpotong,
+sesudah 0; juga 0 dengan "teks besar" + nama 16 huruf lebar (1920×1080). Posisi objek hanya bergeser pada yang disebut di atas.
+`npm run build` & `npm run uji:sim` lolos, `src/sim/` tidak disentuh. Gambar: `docs/cek-hd/teks/`.
+
+**Belum dicek**: HP asli, Safari/Firefox, renderer Canvas (cadangan tanpa WebGL). Di papan tulis, dosen yang berdiri di meja
+menutupi ujung tulisan "x = 2 atau 3": itu tumpukan gambar, bukan teks terpotong.
+
+## 2026-12-13 · Claude Code · Grafik HD — STATUS: SELESAI
+Game sekarang dirender di piksel layar asli (RES 1..3), koordinat logika tetap 1280×720, `src/sim/` tidak disentuh.
+Cara kerja & aturan pakai: `docs/ART.md` bagian "Tajam di semua layar".
+
+**File**: baru `src/tampil/layar.ts`. Diubah: `main.ts`, `gambar/aset.ts`, `tampil/{miring,KontrolHp,DosenSprite,Efek,Skill,ui}.ts`,
+`scenes/{Boot,Kelas,Ketahuan,PilihSkill}Scene.ts`, `docs/ART.md`. Gambar bukti: `docs/cek-hd/` (`*-sebelum.png`, `*-sesudah.png`, `banding-*.png`).
+
+**Hasil cek** (Chrome headless, GPU d3d11)
+- Geometri semua objek di 14 tampilan × 3 layar dibandingkan otomatis: geser 0 px di 1920×1080 DPR 1 dan 1280×720 DPR 1.5,
+  0,33 px CSS di 844×390 DPR 3 (kanvas ditengahkan pas ke piksel).
+- Lolos: mouse tahan/lepas, penggeser, kotak ketik, TAHAN + 6 skill + jeda sentuh, resize + ganti DPR saat main/jeda, konteks WebGL hilang lalu pulih.
+- `npm run build` dan `npm run uji:sim` lolos. Skrip banding ada di scratchpad sesi (tidak masuk repo).
+
+**Keputusan**: RES minimal 1, jadi di jendela yang lebih kecil dari 1280 piksel fisik kanvas tetap 1280×720 dan dikecilkan browser.
+Teks di kertas miring tidak lagi kepotong di tepi (dulu koma di angka IPK hilang separuh).
+
+**Masalah terbuka**
+- Belum dites di HP asli / monitor 4K asli. Kalau 4K terasa berat di laptop lama, turunkan `RES_MAKS` di `layar.ts`.
+- Teks terpotong di kanan: sudah diperbaiki (entri di atas).
+
 # RINGKASAN BUAT BAS (kerja malam 2026-12-11) — STATUS: SELESAI
 Tahap 3, 4, 5 di ROADMAP tercentang semua. `npm run build` lolos (tanpa error/warning TS),
 `npm run uji:sim` lolos (tes simulasi + 27 tes server peringkat). Tidak ada commit/push, tidak ada instal global,

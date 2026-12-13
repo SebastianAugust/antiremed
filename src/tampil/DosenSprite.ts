@@ -10,6 +10,7 @@ import type { Dosen } from '../config/dosen';
 import { MEJA_DOSEN } from '../config/dosen';
 import { FONT, WARNA, hex } from '../config/tema';
 import type { StatusSim } from '../sim';
+import { tajamkan } from './layar';
 import { LAPIS, RUANG, SKALA_DOSEN, keLayar } from './peta';
 
 const TINGGI = 210 * SKALA_DOSEN; // tinggi tekstur dosen di layar
@@ -44,7 +45,7 @@ export class SpriteDosen {
 
   constructor(scene: Phaser.Scene, d: Dosen) {
     this.d = d;
-    this.img = scene.add.image(0, 0, `d-${d.id}-duduk`).setOrigin(0.5, 0.95).setScale(SKALA_DOSEN);
+    this.img = tajamkan(scene.add.image(0, 0, `d-${d.id}-duduk`).setOrigin(0.5, 0.95).setScale(SKALA_DOSEN));
     this.bayang = scene.add.graphics().setDepth(LAPIS.hud - 60);
 
     this.balonBg = scene.add.graphics();

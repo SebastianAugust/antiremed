@@ -5,6 +5,7 @@
 import Phaser from 'phaser';
 import { FONT, WARNA, hex } from '../config/tema';
 import type { Peristiwa, StatusSim } from '../sim';
+import { goyangLayar } from './layar';
 import { LAPIS, RUANG, keLayar } from './peta';
 import type { TampilanKelas } from './Kelas';
 import type { Efek } from './Efek';
@@ -49,7 +50,7 @@ export class TampilanSkill {
     bg.fillStyle(hex(WARNA.kertas), 0.94).fillRect(0, 0, W, H);
     bg.lineStyle(1, hex(WARNA.garisBuku));
     for (let yy = 32; yy < H; yy += 32) bg.lineBetween(0, yy, W, yy);
-    const ikon = scene.add.image(W / 2, H / 2 - 70, 'ikon-toilet').setScale(3);
+    const ikon = scene.add.image(W / 2, H / 2 - 70, 'ikon-toilet-besar').setScale(3);
     this.tiraiTeks = scene.add.text(W / 2, H / 2 + 10, '', { ...gaya(40), align: 'center' }).setOrigin(0.5);
     const sub = scene.add.text(W / 2, H / 2 + 64, 'jam ujian berhenti · baca contekan sendiri di bilik', gaya(18, WARNA.sub, FONT.badan)).setOrigin(0.5);
     this.tirai = scene.add.container(RUANG.kiri, RUANG.atas, [bg, ikon, this.tiraiTeks, sub]).setDepth(LAPIS.efek + 5).setVisible(false);
@@ -138,7 +139,7 @@ export class TampilanSkill {
         const hadir = st.murid.filter((m) => m.hadir && !m.pemain);
         const m = hadir.length ? this.k.murid.get(hadir[(st.tick * 7) % hadir.length].id) : undefined;
         this.kring.setPosition(m?.x ?? 494, (m?.y ?? 400) - 46);
-        this.s.cameras.main.shake(300, 0.004);
+        goyangLayar(this.s, 300, 0.004);
         break;
       }
       case 'toilet':

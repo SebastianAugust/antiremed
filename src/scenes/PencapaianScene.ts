@@ -37,14 +37,16 @@ export class PencapaianScene extends Phaser.Scene {
       const u = ikon.length >= 3 ? 30 : 40;
       teks(this, x, y, ikon, u, ok ? WARNA.merah : '#9AA3C4', FONT.marker, false).setOrigin(0.5);
       teks(this, x, y + 68, p.nama, 23, ok ? WARNA.tinta : '#9AA3C4', FONT.judul, true).setOrigin(0.5, 0);
-      teks(this, x, y + 98, p.ket, 13, ok ? WARNA.tinta : '#9AA3C4', FONT.badan, false, 160).setOrigin(0.5, 0).setAlign('center');
+      const ket = teks(this, x, y + 98, p.ket, 13, ok ? WARNA.tinta : '#9AA3C4', FONT.badan, false, 160).setOrigin(0.5, 0).setAlign('center');
       if (p.target && !ok) {
         const v = Math.min(1, prog / p.target);
         const bg = this.add.graphics();
-        bg.fillStyle(0xffffff).fillRoundedRect(x - 56, y + 136, 112, 12, 3);
-        bg.fillStyle(hex(WARNA.tinta)).fillRoundedRect(x - 56, y + 136, Math.max(4, 112 * v), 12, 3);
-        bg.lineStyle(2, hex(WARNA.tinta)).strokeRoundedRect(x - 56, y + 136, 112, 12, 3);
-        teks(this, x, y + 154, `${Math.min(prog, p.target)}/${p.target}`, 13, WARNA.tinta, FONT.badan, false).setOrigin(0.5, 0);
+        // di bawah deskripsi, yang bisa jadi dua baris (apalagi dengan teks besar)
+        const yb = Math.max(y + 136, ket.y + ket.height + 4);
+        bg.fillStyle(0xffffff).fillRoundedRect(x - 56, yb, 112, 12, 3);
+        bg.fillStyle(hex(WARNA.tinta)).fillRoundedRect(x - 56, yb, Math.max(4, 112 * v), 12, 3);
+        bg.lineStyle(2, hex(WARNA.tinta)).strokeRoundedRect(x - 56, yb, 112, 12, 3);
+        teks(this, x, yb + 18, `${Math.min(prog, p.target)}/${p.target}`, 13, WARNA.tinta, FONT.badan, false).setOrigin(0.5, 0);
       }
     });
     tautan(this, 100, 680, '← kembali', () => pindah(this, 'Menu'));

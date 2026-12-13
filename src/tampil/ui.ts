@@ -75,8 +75,8 @@ export function tombolLonjong(s: Phaser.Scene, x: number, y: number, w: number, 
   const g = s.add.graphics();
   const isi = gaya === 'stabilo' ? hex(WARNA.stabilo) : gaya === 'tinta' ? hex(WARNA.tinta) : 0xffffff;
   const garis = gaya === 'merah' ? hex(WARNA.merah) : hex(WARNA.tinta);
-  g.fillStyle(isi).fillEllipse(0, 0, w, h);
-  g.lineStyle(2.4, garis).strokeEllipse(0, 0, w, h);
+  g.fillStyle(isi).fillEllipse(0, 0, w, h, 96);
+  g.lineStyle(2.4, garis).strokeEllipse(0, 0, w, h, 96);
   const t = teks(s, 0, 0, label, Math.round(h * 0.5), gaya === 'tinta' ? '#FFFFFF' : gaya === 'merah' ? WARNA.merah : WARNA.tinta).setOrigin(0.5);
   const c = s.add.container(x, y, [g, t]);
   const zona = s.add.zone(x, y, w, h).setInteractive({ useHandCursor: true });

@@ -9,6 +9,7 @@ import { SKILL } from '../config/skill';
 import { FONT, WARNA, hex } from '../config/tema';
 import type { StatusSim } from '../sim';
 import { kotakPutus, kotakTangan } from './coret';
+import { aturKamera } from './layar';
 import { gayaTeks } from './ui';
 
 export const PANEL_KIRI = 226;
@@ -50,10 +51,9 @@ export class KontrolHp {
     const tinggi = KELAS.h * zoom;
     const vy = Math.max(0, (720 - tinggi) / 2 - 12);
     const main = s.cameras.main;
-    main.setViewport(PANEL_KIRI, vy, lebarKelas, tinggi).setZoom(zoom);
-    main.centerOn(KELAS.x + KELAS.w / 2, KELAS.y + KELAS.h / 2);
-    this.kamKanan = s.cameras.add(1280 - PANEL_KANAN, 0, PANEL_KANAN, 720).setScroll(905 - 0, 0);
-    this.kamKiri = s.cameras.add(0, 0, PANEL_KIRI, 720).setScroll(DUNIA_KIRI, 0);
+    aturKamera(main, { x: PANEL_KIRI, y: vy, w: lebarKelas, h: tinggi, tengahX: KELAS.x + KELAS.w / 2, tengahY: KELAS.y + KELAS.h / 2, zoom });
+    this.kamKanan = aturKamera(s.cameras.add(), { x: 1280 - PANEL_KANAN, y: 0, w: PANEL_KANAN, h: 720, tengahX: 905 + PANEL_KANAN / 2, tengahY: 360 });
+    this.kamKiri = aturKamera(s.cameras.add(), { x: 0, y: 0, w: PANEL_KIRI, h: 720, tengahX: DUNIA_KIRI + PANEL_KIRI / 2, tengahY: 360 });
 
     // latar panel kiri: kertas bergaris
     const lt = s.add.graphics();
@@ -117,7 +117,7 @@ export class KontrolHp {
     const h = 88;
     const bg = s.add.graphics();
     const tutup = s.add.graphics();
-    const hitung = s.add.text(w / 2, h / 2 + 14, '', gayaTeks(20, WARNA.tinta)).setOrigin(0.5);
+    const hitung = s.add.text(w / 2, 30, '', gayaTeks(20, WARNA.tinta)).setOrigin(0.5);
     const sk = id ? SKILL.find((k) => k.id === id) : undefined;
     const isi: Phaser.GameObjects.GameObject[] = [bg];
     if (sk) {

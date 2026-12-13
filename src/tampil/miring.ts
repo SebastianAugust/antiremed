@@ -12,13 +12,17 @@
  */
 import Phaser from 'phaser';
 import { FONT, WARNA } from '../config/tema';
+import { pasangTekstur, res, saatResBerubah, tajamkan } from './layar';
 import { gayaTeks } from './ui';
 
 let nomor = 0;
 
 export class Miring {
+  /** Konteks 2D koordinat lokal kartu. Semua perintahnya dicatat, supaya bisa digambar ulang di resolusi lain. */
   readonly ctx: CanvasRenderingContext2D;
-  private readonly kanvas: HTMLCanvasElement;
+  private asli!: CanvasRenderingContext2D;
+  private kanvas!: HTMLCanvasElement;
+  private readonly langkah: ((c: CanvasRenderingContext2D) => void)[] = [];
   private readonly pad: number;
   private readonly rad: number;
   img?: Phaser.GameObjects.Image;
@@ -36,16 +40,44 @@ export class Miring {
     this.h = h;
     this.rad = (derajat * Math.PI) / 180;
     this.pad = Math.ceil(Math.max(w, h) * Math.abs(Math.sin(this.rad)) / 2) + 14;
+    this.siapkan();
+    this.ctx = this.perekam();
+  }
+
+  /** Kanvas baru di resolusi layar sekarang (RES × ukuran logika). */
+  private siapkan() {
+    const r = res();
     this.kanvas = document.createElement('canvas');
-    this.kanvas.width = Math.ceil(w + this.pad * 2);
-    this.kanvas.height = Math.ceil(h + this.pad * 2);
+    this.kanvas.width = Math.ceil((this.w + this.pad * 2) * r);
+    this.kanvas.height = Math.ceil((this.h + this.pad * 2) * r);
     const ctx = this.kanvas.getContext('2d')!;
-    ctx.translate(this.pad + w / 2, this.pad + h / 2);
+    ctx.scale(r, r);
+    ctx.translate(this.pad + this.w / 2, this.pad + this.h / 2);
     ctx.rotate(this.rad);
-    ctx.translate(-w / 2, -h / 2);
+    ctx.translate(-this.w / 2, -this.h / 2);
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    this.ctx = ctx;
+    this.asli = ctx;
+  }
+
+  private jalan(f: (c: CanvasRenderingContext2D) => void) {
+    this.langkah.push(f);
+    f(this.asli);
+  }
+
+  private perekam(): CanvasRenderingContext2D {
+    type Bebas = Record<PropertyKey, unknown>;
+    return new Proxy({} as CanvasRenderingContext2D, {
+      get: (_, k) => {
+        const v = (this.asli as unknown as Bebas)[k];
+        if (typeof v !== 'function') return v;
+        return (...a: unknown[]) => this.jalan((c) => void (c as unknown as Record<PropertyKey, (...x: unknown[]) => unknown>)[k](...a));
+      },
+      set: (_, k, v) => {
+        this.jalan((c) => void ((c as unknown as Bebas)[k] = v));
+        return true;
+      },
+    });
   }
 
   /** Posisi layar dari koordinat lokal kartu. */
@@ -57,13 +89,34 @@ export class Miring {
     return { x: this.x + this.w / 2 + dx * c - dy * sn, y: this.y + this.h / 2 + dx * sn + dy * c };
   }
 
+  /** Lebar teks kalau ditulis dengan teks() (buat cek muat atau tidak). */
+  ukur(isi: string, ukuran: number, font: string = FONT.judul, tebal = true) {
+    const t = new Phaser.GameObjects.Text(this.s, 0, 0, isi, gayaTeks(ukuran, WARNA.tinta, font, tebal));
+    const w = t.width;
+    t.destroy();
+    return w;
+  }
+
   /** Teks memakai gaya & font yang sama dengan teks Phaser (ui.teks). Mengembalikan ukurannya. */
   teks(lx: number, ly: number, isi: string, ukuran: number, warna: string = WARNA.tinta, font: string = FONT.judul,
     tebal = true, lebarBungkus = 0, ox = 0, oy = 0) {
     const t = new Phaser.GameObjects.Text(this.s, 0, 0, isi, gayaTeks(ukuran, warna, font, tebal, lebarBungkus));
     const w = t.width;
     const h = t.height;
-    if (w > 0 && h > 0) this.ctx.drawImage(t.canvas, lx - ox * w, ly - oy * h, w, h);
+    // Hurufnya ditulis langsung ke kertas (bukan menempel bitmap teks) supaya tetap tajam walau miring.
+    // Tata letaknya persis Phaser.Text: padding, lalu baris setinggi metrics.fontSize, garis dasar = ascent.
+    const baris = t.getWrappedText(isi);
+    const m = t.getTextMetrics() as { ascent: number; fontSize: number };
+    const { left, top } = t.padding as { left: number; top: number };
+    const huruf = t.context.font;
+    this.jalan((c) => {
+      c.save();
+      c.font = huruf;
+      c.fillStyle = warna;
+      c.textBaseline = 'alphabetic';
+      baris.forEach((b, i) => c.fillText(b, lx - ox * w + left, ly - oy * h + top + Math.round(i * m.fontSize + m.ascent)));
+      c.restore();
+    });
     t.destroy();
     return { w, h };
   }
@@ -138,9 +191,18 @@ export class Miring {
   /** Selesai menggambar: jadi tekstur + image di scene. Tekstur dihapus saat scene mati. */
   jadi(depth = 0) {
     const key = `miring-${nomor++}`;
-    this.s.textures.addCanvas(key, this.kanvas);
-    this.img = this.s.add.image(this.x - this.pad, this.y - this.pad, key).setOrigin(0, 0).setDepth(depth);
+    const textures = this.s.textures;
+    // ukuran logika sama dengan dulu (dibulatkan ke atas), jadi origin 0,5 tidak bergeser
+    const pasang = () => pasangTekstur(textures, key, this.kanvas, Math.ceil(this.w + this.pad * 2), Math.ceil(this.h + this.pad * 2), res());
+    pasang();
+    this.img = tajamkan(this.s.add.image(this.x - this.pad, this.y - this.pad, key).setOrigin(0, 0).setDepth(depth));
+    const lepas = saatResBerubah(() => {
+      this.siapkan();
+      for (const f of this.langkah) f(this.asli);
+      pasang();
+    });
     this.s.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      lepas();
       if (this.s.textures.exists(key)) this.s.textures.remove(key);
     });
     return this.img;

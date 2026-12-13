@@ -17,17 +17,22 @@ import { PencapaianScene } from './scenes/PencapaianScene';
 import { PengaturanScene } from './scenes/PengaturanScene';
 import { PeringkatScene } from './scenes/PeringkatScene';
 import { WARNA } from './config/tema';
+import { PluginLayar, pasangLayar, skalaAwal } from './tampil/layar';
 
-new Phaser.Game({
+const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  width: 1280,
-  height: 720,
   backgroundColor: WARNA.kertas,
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  // kanvas dibuat sebesar piksel layar asli; koordinat di scene tetap 1280×720 (lihat tampil/layar.ts)
+  scale: skalaAwal(),
+  plugins: { scene: [{ key: 'PluginLayar', plugin: PluginLayar, mapping: 'layar' }] },
   input: { activePointers: 3 },
   scene: [
     BootScene, KenalanScene, MenuScene, PilihSkillScene, MuatScene, KelasScene, KetahuanScene, HasilScene,
     KhsScene, PencapaianScene, PengaturanScene, PeringkatScene,
   ],
 });
+pasangLayar(game);
+
+// hook debug buat tes/screenshot otomatis (cuma di npm run dev)
+if (import.meta.env.DEV) (window as unknown as { game: Phaser.Game }).game = game;

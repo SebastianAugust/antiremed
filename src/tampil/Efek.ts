@@ -7,6 +7,7 @@ import Phaser from 'phaser';
 import { FONT, WARNA, hex } from '../config/tema';
 import type { Peristiwa, StatusSim } from '../sim';
 import { pengaturan } from '../simpan';
+import { goyangLayar } from './layar';
 import { LAPIS } from './peta';
 
 /** Pusat starburst combo (tengah kelas, agak kanan seperti mockup 01). */
@@ -62,7 +63,7 @@ export class Efek {
       else if (e.jenis === 'comboPutus') this.tulis('combo putus!', WARNA.merah, 22);
       else if (e.jenis === 'sorotLewat') this.tulis('deg! panik +5', WARNA.panik, 18, -40);
       else if (e.jenis === 'blank') this.tulis('blank...', WARNA.sub, 26, 0, -70);
-      else if (e.jenis === 'kenaSorot' && !pengaturan().kurangiGerak) this.s.cameras.main.shake(140, 0.003);
+      else if (e.jenis === 'kenaSorot' && !pengaturan().kurangiGerak) goyangLayar(this.s, 140, 0.003);
     }
     // angka "+N" melayang: kumpulkan kenaikan nilai, keluarkan tiap ~0,9 detik
     this.tambahan += Math.max(0, st.nilai - this.nilaiTerakhir);

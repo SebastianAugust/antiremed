@@ -19,7 +19,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.svg('ikon', 'assets/ikon.svg', { width: 128, height: 128 });
+    this.load.text('svg-ikon', 'assets/ikon.svg'); // dirasterisasi bareng SVG lain (gambar/aset.ts)
   }
 
   async create() {
