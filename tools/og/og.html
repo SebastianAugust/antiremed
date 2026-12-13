@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Sumber gambar preview link public/og.png (1200×630, mockup 07).
+     Buka lewat `npm run dev` → http://localhost:5173/tools/og/og.html lalu screenshot 1200×630. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Caveat; font-weight: 700; src: url(/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2); }
+@font-face { font-family: Kalam; font-weight: 400; src: url(/node_modules/@fontsource/kalam/files/kalam-latin-400-normal.woff2); }
+@font-face { font-family: Kalam; font-weight: 700; src: url(/node_modules/@fontsource/kalam/files/kalam-latin-700-normal.woff2); }
+@font-face { font-family: Marker; src: url(/node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2); }
+html, body { margin: 0; }
+.og { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #1e3a8a;
+  background: #faf6ea repeating-linear-gradient(to bottom, transparent 0 31px, #dcdfe8 31px 32px); font-family: Kalam; }
+.margin { position: absolute; left: 64px; top: 0; bottom: 0; width: 2px; background: #e98b8b; }
+.logo { position: absolute; left: 116px; top: 126px; width: 112px; height: 112px; }
+.kata { position: absolute; left: 258px; top: 134px; font: 84px Marker; letter-spacing: 1px; }
+.kata b { font-weight: normal; color: #dc2640; }
+.sub { position: absolute; left: 110px; top: 262px; font-size: 34px; line-height: 48px; }
+.sub b { color: #dc2640; }
+.chip { position: absolute; top: 388px; padding: 12px 20px; border: 2.5px solid #1e3a8a; border-radius: 10px; font-size: 22px; background: #fff; }
+.chip.k { left: 112px; background: #fde068; font-weight: 700; transform: rotate(-2deg); }
+.chip.p { left: 356px; }
+.kertas { position: absolute; left: 880px; top: 128px; width: 250px; height: 340px; background: #fff; border: 4px solid #1e3a8a; transform: rotate(8deg); }
+.kertas h4 { margin: 22px 0 0 18px; font: 700 21px Kalam; letter-spacing: 1px; }
+.kertas small { display: block; margin: 0 0 0 18px; font-size: 15px; color: #5a6aa0; }
+.kertas .g { position: absolute; left: 12px; right: 12px; height: 2px; background: #c4d4ec; }
+.kertas .j { position: absolute; left: 22px; font: 700 28px Caveat; }
+.kertas .n { position: absolute; left: 128px; top: 208px; width: 100px; height: 96px; border: 5px solid #dc2640; border-radius: 50%;
+  font: 62px Marker; color: #dc2640; text-align: center; line-height: 96px; transform: rotate(-6deg); }
+.lipat { position: absolute; right: -4px; top: -4px; width: 40px; height: 40px; background: linear-gradient(225deg, #faf6ea 50%, #dde5f5 50%); border-left: 4px solid #1e3a8a; border-bottom: 4px solid #1e3a8a; }
+</style></head>
+<body><div class="og">
+  <div class="margin"></div>
+  <img class="logo" src="/public/assets/ikon.svg" alt="">
+  <div class="kata">Anti <b>Remed</b></div>
+  <div class="sub">Simulator nyontek di kelas.<br>Jangan sampai <b>ketahuan</b> dosen.</div>
+  <div class="chip k">Ujian Harian baru tiap hari</div>
+  <div class="chip p" style="left:436px">main gratis di browser</div>
+  <div class="kertas"><div class="lipat"></div>
+    <h4>UJIAN AKHIR</h4><small>Nama: kamu</small>
+    <div class="g" style="top:110px"></div><div class="g" style="top:150px"></div><div class="g" style="top:190px"></div>
+    <div class="g" style="top:230px"></div><div class="g" style="top:270px"></div><div class="g" style="top:310px"></div>
+    <div class="j" style="top:114px">1. B 2. D 3. A</div><div class="j" style="top:154px">4. C 5. ??</div>
+    <div class="n">A</div>
+  </div>
+</div></body></html>

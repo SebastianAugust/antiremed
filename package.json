@@ -1,0 +1,25 @@
+{
+  "name": "anti-remed",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "uji:sim": "node tools/uji/sim.ts && node tools/uji/server.ts",
+    "supabase:bundel": "rolldown supabase/sumber/anti-remed.ts --file supabase/functions/anti-remed/index.ts --format esm --platform neutral --banner \"// @ts-nocheck\"",
+    "uji:imbang": "node tools/uji/imbang.ts"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.0",
+    "@fontsource/kalam": "^5.2.0",
+    "@fontsource/permanent-marker": "^5.2.0",
+    "phaser": "^4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
+}
